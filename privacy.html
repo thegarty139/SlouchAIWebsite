@@ -29,9 +29,10 @@
 
         <main class="legal-content">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last updated: August 12, 2026</p>
-            <p class="last-updated">Effective date: August 12, 2026</p>
-            <p class="last-updated">Policy version: 2026.08.12</p>
+            <p class="last-updated">Last updated: December 26, 2026</p>
+            <p class="last-updated">Effective date: December 26, 2026</p>
+            <p class="last-updated">Policy version: 2026.12.26</p>
+            <p>We clarified how the App measures free trials and new subscriptions when you allow tracking. See Sections 1.9, 1.11 and 4.5 for details.</p>
 
             <section>
                 <h2>Overview</h2>
@@ -116,6 +117,7 @@
                     <li>For relay security, an Apple App Attest key identifier plus challenge, attestation, and assertion metadata used to verify that requests came from a supported genuine App instance;</li>
                     <li>App version, build, operating-system version, ATT authorization status, and event timestamps;</li>
                     <li>First-open and app-open milestones; onboarding steps viewed, completed, or skipped; permission prompts and their results; and the first qualifying activation milestone (starting monitoring, completing a scan report, or completing a guided drill);</li>
+                    <li>Random identifiers that connect onboarding steps, paywall views and checkout or scan attempts to their outcomes, including limited failure categories. These identifiers are used for first-party analytics and are not shared with Meta.</li>
                     <li>Paywall presentation and interactions, checkout initiation and result (success, cancellation, pending, or failure), and restore outcomes, including whether no active entitlement was found; and</li>
                     <li>Low-cardinality paywall, offering, and product identifiers and, when shown, the displayed localized price and currency. These client events are not verified subscription revenue records.</li>
                 </ul>
@@ -129,7 +131,7 @@
                 <h3>1.11 Advertising &amp; Tracking Data</h3>
                 <p>The App integrates the <strong>Meta (Facebook) iOS SDK</strong> for advertising attribution and campaign measurement. During onboarding, the App may request permission through Apple's <strong>App Tracking Transparency (ATT)</strong> prompt. Meta attribution, events, device-identifier collection, and RevenueCat-to-Meta linkage are enabled only while ATT authorization is explicitly granted. The data processing depends on your choice:</p>
                 <ul>
-                    <li><strong>If you allow tracking:</strong> the App may provide Meta with your IDFA and generic paywall, checkout, and registration milestones for ad measurement. It may also attach Meta's anonymous attribution identifier and permitted device identifiers to your RevenueCat anonymous profile. RevenueCat, rather than the App, may then report verified trial, subscription, renewal, conversion, billing, refund, and other subscription-lifecycle or revenue outcomes to Meta through its server-to-server integration. The App does not directly send Meta purchase or revenue events.</li>
+                    <li><strong>If you allow tracking:</strong> the App may provide Meta with your IDFA and generic paywall, checkout, and registration milestones for ad measurement. It may also attach Meta's anonymous attribution identifier and permitted device identifiers to your RevenueCat anonymous profile. With your permission, the App may use the Meta SDK to report the start of a verified free trial or the first payment for a subscription that starts with an immediate charge. This event includes the product identifier, the product type (subscription), the currency and the amount charged, which is zero for a free trial. This feature does not report later payments after a trial, renewals, restores or refunds to Meta.</li>
                     <li><strong>If you do not allow tracking:</strong> the App does not send Meta custom product events, handle Meta deep-link attribution, collect advertising identifiers for RevenueCat, or link the RevenueCat anonymous profile to Meta. If permission is later withdrawn, the App stops further Meta attribution and linkage activity for the current profile. Apple may independently provide privacy-preserving aggregate attribution through <strong>SKAdNetwork</strong>.</li>
                 </ul>
                 <p>Denying tracking does not change any core functionality of the App.</p>
@@ -211,7 +213,7 @@
                 <p>Privacy: <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">anthropic.com/legal/privacy</a></p>
 
                 <h3>4.5 RevenueCat</h3>
-                <p>Manages App Store subscriptions and entitlements using an anonymous App User ID and receives transaction metadata (product ID, period, status). That anonymous ID is also used by the first-party funnel stream to relate product milestones to subscription outcomes. Only while ATT is authorized may the App attach Meta attribution identifiers to the RevenueCat profile so RevenueCat can send verified subscription-lifecycle and revenue outcomes to Meta. RevenueCat does not receive your name, email, posture data, or scan photos from this integration.</p>
+                <p>Manages App Store subscriptions and entitlements using an anonymous App User ID and receives transaction metadata (product ID, period, status). That anonymous ID is also used by the first-party funnel stream to relate product milestones to subscription outcomes. Only with tracking permission may the App link your RevenueCat profile to Meta attribution identifiers. Direct forwarding of subscription and revenue events from RevenueCat to Meta is disabled. RevenueCat does not receive your name, email, posture data, or scan photos from this integration.</p>
                 <p>Privacy: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a></p>
 
                 <h3>4.6 Meta Platforms (Facebook)</h3>
